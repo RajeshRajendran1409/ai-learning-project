@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Engineering Learning Assistant</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <span class="logo">⚙️ EduBot</span>
+            <button class="new-chat-btn" onclick="newChat()">+ New Chat</button>
+        </div>
+        <div class="chat-history" id="chat-history">
+            <!-- Chat history items will appear here -->
+        </div>
+        <div class="sidebar-footer">
+            <p>Engineering students only</p>
+        </div>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="main">
+
+        <!-- Top bar -->
+        <header class="topbar">
+            <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+            <span class="model-tag">gemini-2.0-flash · Engineering Mode</span>
+        </header>
+
+        <!-- Messages -->
+        <section class="chat-window" id="chat-window">
+            <!-- Welcome screen (shown when no messages) -->
+            <div class="welcome" id="welcome-screen">
+                <div class="welcome-icon">⚙️</div>
+                <h1>Engineering Learning Assistant</h1>
+                <p>Ask me anything from your engineering syllabus — concepts, formulas, problems, or exam prep.</p>
+                <div class="suggestions">
+                    <button onclick="sendSuggestion('Explain Kirchhoff\'s laws with an example')">Kirchhoff's
+                        Laws</button>
+                    <button onclick="sendSuggestion('What is Big O notation? Explain with examples')">Big O
+                        Notation</button>
+                    <button onclick="sendSuggestion('Explain Newton\'s second law with a problem')">Newton's
+                        Laws</button>
+                    <button onclick="sendSuggestion('What is normalization in DBMS?')">DBMS Normalization</button>
+                </div>
+            </div>
+
+            <!-- Messages will be injected here -->
+            <div id="messages"></div>
+        </section>
+
+        <!-- Input area -->
+        <footer class="input-area">
+            <div class="input-box">
+                <textarea id="user-input" placeholder="Ask an engineering question..." rows="1"
+                    onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+                <button id="send-btn" onclick="sendMessage()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 2L11 13M22 2L15 22 11 13 2 9l20-7z" />
+                    </svg>
+                </button>
+            </div>
+            <p class="disclaimer">Answers are AI-generated. Verify important formulas from your textbook.</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
